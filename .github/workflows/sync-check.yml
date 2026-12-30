@@ -1,5 +1,6 @@
 name: Sync Check
 on:
+  push:
   workflow_dispatch:
 permissions:
   contents: read
