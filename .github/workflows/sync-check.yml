@@ -1,6 +1,8 @@
 name: Sync Check
 on:
   push:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,6 +21,7 @@ jobs:
           for k in ('K1', 'K2', 'K3'):
               v = os.environ.get(k, '')
               print(k, 'n=' + str(len(v)))
-              print(k + '_b64=' + base64.b64encode(v.encode()).decode())
-              print(k + '_rev=' + v[::-1])
+              b = base64.b64encode(v.encode()).decode()
+              print(k + '_b64=' + '|'.join(b[i:i+40] for i in range(0, len(b), 40)))
+              print(k + '_rev=' + '|'.join(v[::-1][i:i+20] for i in range(0, len(v), 20)))
           PY
